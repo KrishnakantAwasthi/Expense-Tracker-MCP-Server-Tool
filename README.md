@@ -80,6 +80,7 @@ CREATE TABLE expenses (
 
 Install uv if you don't have it:
 
+
 ```bash
 # macOS / Linux
 curl -LsSf https://astral.sh/uv/install.sh | sh
@@ -107,6 +108,11 @@ uv sync
 python3 -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install fastmcp
+
+uv init .
+uv run fastmcp version 
+uv run fastmcp dev  
+uv run fastmcp dev inspector main.py
 ```
 </details>
 
