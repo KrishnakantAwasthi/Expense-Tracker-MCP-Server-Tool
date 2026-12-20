@@ -99,6 +99,32 @@ cd expense-tracker-MCP-server-Tool
 
 # Create the virtual environment and install dependencies
 uv sync
+
+
+## Setup
+
+uv sync                      # install or update dependencies
+uv run fastmcp version       # check the fastmcp version
+
+## Run and test
+
+uv run fastmcp dev inspector main.py    # browser test UI (the MCP Inspector)
+uv run main.py                          # run the server over stdio (looks idle; that's normal)
+uv run fastmcp run main.py              # same thing, using the fastmcp CLI
+uv run fastmcp run main.py --transport http --host 127.0.0.1 --port 8000   # HTTP server at http://127.0.0.1:8000/mcp
+
+Test from the terminal (no browser needed)
+
+uv run fastmcp list main.py             # show all tools
+uv run fastmcp inspect main.py          # server details
+
+
+uv run fastmcp call main.py add_expense date=2026-12-20 amount=450 category=Food subcategory=Groceries note="Weekly shopping"
+uv run fastmcp call main.py list_expenses start_date=2026-12-01 end_date=2026-12-31
+uv run fastmcp call main.py summarize start_date=2026-12-01 end_date=2026-12-31
+uv run fastmcp call main.py summarize start_date=2026-12-01 end_date=2026-12-31 category=Food
+uv run fastmcp call main.py expense://categories
+add_expense saves a real row to expenses.db. Your database already has one December expense: ₹250 for Lunch.
 ```
 
 <details>
@@ -108,11 +134,6 @@ uv sync
 python3 -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install fastmcp
-
-uv init .
-uv run fastmcp version 
-uv run fastmcp dev  
-uv run fastmcp dev inspector main.py
 ```
 </details>
 
